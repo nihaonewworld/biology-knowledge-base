@@ -431,6 +431,7 @@ fastp --thread {threads} --disable_adapter_trimming --merge --correction \
 > 2. [FASTX-Toolkit](https://github.com/agordon/fastx_toolkit): The FASTX-Toolkit is a collection of command line tools for Short-Reads FASTA/FASTQ files preprocessing. (Last updated in 2014)
 > 3. [AdapterRemoval](https://github.com/MikkelSchubert/adapterremoval)
 > 4. [skewer](https://github.com/relipmoc/skewer)
+> 5. [SOAPnuke](https://github.com/BGI-flexlab/SOAPnuke) and [SOAPnuke3](https://github.com/BGI-flexlab/SOAPnuke3) processes short-read FASTQ data with a Rust core and native compression libraries.
 
 ```shell
 fastx_clipper -a $adapters -Q33 -l 25 -c -n -z \

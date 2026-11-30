@@ -224,6 +224,20 @@ trim -> star -> featureCount (ERCC, UMI etc.)
 
 [CITE-seq-Count](https://github.com/Hoohm/CITE-seq-Count)
 
+## STARsolo
+
+```shell
+STAR --runThreadN {threads} --genomeDir {input.index} \
+	--readFilesIn {input.R2.fq.gz} {input.R1.fq.gz} \
+	--readFilesCommand zcat \
+	--soloType CB_UMI_Simple --soloCBwhitelist {input.barcode.whitelist} \
+	--soloCBstart 1 --soloCBlen 20 --soloUMIstart 21 --soloUMIlen 10 \
+	--soloCellFilter EmptyDrops_CR \
+	--outSAMtype BAM SortedByCoordinate \
+	--outSAMattributes NH HI nM AS CR UR CB UB \
+	--outFileNamePrefix {output.prefix}.
+```
+
 ***
 
 # scRNA-seq Downstream Analysis

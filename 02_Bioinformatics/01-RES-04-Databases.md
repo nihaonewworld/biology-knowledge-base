@@ -10,17 +10,18 @@ ai-usage: Original draft by author; text revised and expanded with the assistanc
 
 ## 1. Public Data Archives and Reference Annotation
 
-| Database | Main content and use |
-| --- | --- |
-| [GEO](https://www.ncbi.nlm.nih.gov/geo/) | Functional genomics studies, sample metadata, processed matrices, and supplementary files; a primary entry point for public transcriptomic and epigenomic datasets. |
-| [SRA](https://www.ncbi.nlm.nih.gov/sra) | Raw sequencing reads for RNA-seq, ChIP-seq, ATAC-seq, WGBS, and other assays. |
-| [ENA](https://www.ebi.ac.uk/ena/browser/home) | Sequencing archive with file-level metadata and direct FASTQ download links; useful for retrieving public reads programmatically. |
-| [GSA](https://ngdc.cncb.ac.cn/gsa/) / [GSA-Human](https://ngdc.cncb.ac.cn/gsa-human) | CNCB-NGDC sequencing archives; GSA-Human hosts human genetic data, including datasets requiring controlled access. |
-| [NCBI Datasets](https://www.ncbi.nlm.nih.gov/datasets/) / [RefSeq](https://www.ncbi.nlm.nih.gov/refseq/) | Genome assemblies, reference transcripts and proteins, gene annotations, and assembly metadata. |
-| [GENCODE](https://www.gencodegenes.org/) | Human and mouse gene and transcript annotations, including protein-coding genes and lncRNAs; reference GTF/FASTA files for RNA-seq analysis. |
-| [Ensembl](https://www.ensembl.org/) | Genome and gene annotations, stable identifiers, orthology, and comparative genomics; legacy releases and tools are available through archives. |
-| [UCSC Genome Browser](https://genome.ucsc.edu/) | Reference genomes and genomic annotation tracks, with access to regulatory elements, conservation, repeats, and public epigenomic signals. |
-| [Dfam](https://www.dfam.org/) | Transposable element and repeat-family sequences and models for repeat annotation and transposon-associated regulatory analysis. |
+| Database                                                                                                 | Main content and use                                                                                                                                                |
+| -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [GEO](https://www.ncbi.nlm.nih.gov/geo/)                                                                 | Functional genomics studies, sample metadata, processed matrices, and supplementary files; a primary entry point for public transcriptomic and epigenomic datasets. |
+| [SRA](https://www.ncbi.nlm.nih.gov/sra)                                                                  | Raw sequencing reads for RNA-seq, ChIP-seq, ATAC-seq, WGBS, and other assays.                                                                                       |
+| [ENA](https://www.ebi.ac.uk/ena/browser/home)                                                            | Sequencing archive with file-level metadata and direct FASTQ download links; useful for retrieving public reads programmatically.                                   |
+| [GSA](https://ngdc.cncb.ac.cn/gsa/) / [GSA-Human](https://ngdc.cncb.ac.cn/gsa-human)                     | CNCB-NGDC sequencing archives; GSA-Human hosts human genetic data, including datasets requiring controlled access.                                                  |
+| [NCBI Datasets](https://www.ncbi.nlm.nih.gov/datasets/) / [RefSeq](https://www.ncbi.nlm.nih.gov/refseq/) | Genome assemblies, reference transcripts and proteins, gene annotations, and assembly metadata.                                                                     |
+| [GENCODE](https://www.gencodegenes.org/)                                                                 | Human and mouse gene and transcript annotations, including protein-coding genes and lncRNAs; reference GTF/FASTA files for RNA-seq analysis.                        |
+| [Ensembl](https://www.ensembl.org/)                                                                      | Genome and gene annotations, stable identifiers, orthology, and comparative genomics; legacy releases and tools are available through archives.                     |
+| [UCSC Genome Browser](https://genome.ucsc.edu/)                                                          | Reference genomes and genomic annotation tracks, with access to regulatory elements, conservation, repeats, and public epigenomic signals.                          |
+| [Dfam](https://www.dfam.org/)                                                                            | Transposable element and repeat-family sequences and models for repeat annotation and transposon-associated regulatory analysis.                                    |
+| [ScienceDB](https://www.scidb.cn/)                                                                       |                                                                                                                                                                     |
 
 ## 2. Epigenomic Atlases and Regulatory Elements
 

@@ -1,5 +1,5 @@
 ---
-Title: RNA Modification
+Title: RNA Modifications
 Author: Cao Qiang
 Email: qiangcao2014@gmail.com
 Created: 2021-10-15
@@ -9,13 +9,11 @@ Tags:
   - BS-seq
   - BID-seq
 ---
-# Introduction
+# 1. Introduction
 
-**RNA modification** refers to the diverse range of chemical alterations that occur post-transcriptionally across all RNA species. With over 160 distinct types identified to date—most notably $N^6$-methyladenosine (m6A), pseudouridine (Ψ), and 5-methylcytosine (m5C)—these modifications constitute the epitranscriptome. They are dynamically orchestrated by specialized proteins categorized as **"writers" (methyltransferases), "erasers" (demethylases), and "readers" (binding proteins)**. By modulating essential RNA metabolic processes—such as **splicing, nuclear export, stability, and translation efficiency**—RNA modifications serve as a sophisticated regulatory layer of gene expression, critical to both homeostatic development and the pathogenesis of diverse diseases.
+> **RNA modification** refers to the diverse range of chemical alterations that occur post-transcriptionally across all RNA species. With over 160 distinct types identified to date—most notably $N^6$-methyladenosine (m6A), pseudouridine (Ψ), and 5-methylcytosine (m5C)—these modifications constitute the epitranscriptome. They are dynamically orchestrated by specialized proteins categorized as **"writers" (methyltransferases), "erasers" (demethylases), and "readers" (binding proteins)**. By modulating essential RNA metabolic processes—such as **splicing, nuclear export, stability, and translation efficiency**—RNA modifications serve as a sophisticated regulatory layer of gene expression, critical to both homeostatic development and the pathogenesis of diverse diseases.
 
-## RNA Modification Type
-
-### Features
+## 1.1 Major Types
 
 <figure style="text-align: center; margin: 2rem 0;">
     <img 
@@ -29,7 +27,6 @@ Tags:
         Adapted from <a href="https://doi.org/10.1038/s41392-022-01175-9" target="_blank" rel="noopener noreferrer">Signal Transduction and Targeted Therapy (2022)</a>.
     </figcaption>
 </figure>
-
 <figure style="text-align: center; margin: 2rem 0;">
     <img 
         src="https://ars.els-cdn.com/content/image/1-s2.0-S2667325823001413-gr1.jpg" 
@@ -43,6 +40,8 @@ Tags:
     </figcaption>
 </figure>
 
+## 1.2 Regulatory Mechanisms
+
 | RNA Modification | Full Name                 | Writer                                                                                                            | Erasers             | Reader                                        | Feature           | mRNA Abundance | Motif                |
 | ---------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------- | --------------------------------------------- | ----------------- | -------------- | -------------------- |
 | **m6A**          | $N^6$-methyladenosine     | m6A methyltransferase complex (**METTL3**, **METTL14**, WTAP, VIRMA(KIAA1429), ZC3H13, RBM15/15B), HAKAI, METTL16 | FTO, ALKBH5         | YTHDC1/2, YTHDF1-3, HNRNPA2B1, HNRNPC, HNRNPG | 3' UTR            | 0.4 ~ 0.7%     | DRACH                |
@@ -55,7 +54,7 @@ Tags:
 | m7G              | N7-methylguanosine        | RNMT, METTL1-WDR4 complex                                                                                         |                     | eIF4E                                         | mRNA caps         | 0.002 ~ 0.05%  |                      |
 | I                | Inosine                   | ADARs                                                                                                             |                     | NONO, ENDOV                                   |                   |                |                      |
 
-### Function
+## 1.3 Molecular Functions
 
 > - m6A
 > 	1. YTHDC1: Inhibit splicing factors to promote pre-mRNA splicing.
@@ -88,7 +87,9 @@ Tags:
 > 	1. NONO (p54nrb): Maintaining RNA modification
 > 	1. ENDOV (hEndoV): Promotes the degradation of Inosine-containing transcripts
 
-## Library Strategy
+# 2. Experimental Design
+
+## 2.1 Library Strategy
 
 <figure style="text-align: center; margin: 2rem 0;">
     <img 
@@ -103,17 +104,17 @@ Tags:
     </figcaption>
 </figure>
 
-### RIP-seq (m6A, ac4C)
+### a). RIP-seq (m6A, ac4C)
 
-MeRIP-seq is a foundational epitranscriptomic approach that employs antibody-based affinity enrichment to map RNA modifications—including m⁶A, m⁶Am, m¹A, m⁵C, m⁷G, and ac⁴C—across the transcriptome. The workflow entails RNA fragmentation followed by immunoprecipitation using a modification-specific antibody to enrich modified RNA fragments (IP fraction), which are then sequenced in parallel with a non-enriched input control. This method is characterized by high sensitivity and its ability to generate a transcriptome-wide landscape of RNA modifications; however, its resolution is typically restricted to peak-level (~100 nt) rather than single-nucleotide precision. Furthermore, owing to the relatively low enrichment efficiency of antibodies, MeRIP-seq and other antibody-based approaches generally require substantial input amounts of RNA.
+> MeRIP-seq is a foundational epitranscriptomic approach that employs antibody-based affinity enrichment to map RNA modifications—including m⁶A, m⁶Am, m¹A, m⁵C, m⁷G, and ac⁴C—across the transcriptome. The workflow entails RNA fragmentation followed by immunoprecipitation using a modification-specific antibody to enrich modified RNA fragments (IP fraction), which are then sequenced in parallel with a non-enriched input control. This method is characterized by high sensitivity and its ability to generate a transcriptome-wide landscape of RNA modifications; however, its resolution is typically restricted to peak-level (~100 nt) rather than single-nucleotide precision. Furthermore, owing to the relatively low enrichment efficiency of antibodies, MeRIP-seq and other antibody-based approaches generally require substantial input amounts of RNA.
 
-### RNA Bisulfite Sequencing (m5C)
+### b). RNA Bisulfite Sequencing (m5C)
 
-RNA bisulfite sequencing (RNA BS-seq) is widely regarded as the gold standard for transcriptome-wide detection of 5-methylcytosine (m⁵C) at single-nucleotide resolution. The method is based on sodium bisulfite–mediated deamination, whereby unmethylated cytosines (C) are converted to uracils (U), while methylated cytosines (m⁵C) are resistant to conversion and remain unchanged. The workflow typically includes RNA fragmentation, bisulfite treatment, reverse transcription into cDNA, and high-throughput sequencing. The principal advantage of this technique is its single-nucleotide resolution; however, the harsh chemical treatment can cause substantial RNA degradation, necessitating high-quality input RNA and carefully optimized conversion conditions.
+> RNA bisulfite sequencing (RNA BS-seq) is widely regarded as the gold standard for transcriptome-wide detection of 5-methylcytosine (m⁵C) at single-nucleotide resolution. The method is based on sodium bisulfite–mediated deamination, whereby unmethylated cytosines (C) are converted to uracils (U), while methylated cytosines (m⁵C) are resistant to conversion and remain unchanged. The workflow typically includes RNA fragmentation, bisulfite treatment, reverse transcription into cDNA, and high-throughput sequencing. The principal advantage of this technique is its single-nucleotide resolution; however, the harsh chemical treatment can cause substantial RNA degradation, necessitating high-quality input RNA and carefully optimized conversion conditions.
 
-### BID-seq (Ψ)
+### c). BID-seq (Ψ)
 
-BID-seq (bisulfite-induced deletion sequencing) is an advanced method for transcriptome-wide mapping and quantitative profiling of pseudouridine (Ψ) at single-nucleotide resolution. The approach is based on the selective reaction between bisulfite and Ψ under optimized conditions, resulting in the formation of a stable bisulfite–Ψ adduct. During reverse transcription, this adduct acts as a steric lesion that causes reverse transcriptase to bypass the modified nucleotide, thereby generating a characteristic deletion signature at the corresponding position. The workflow typically includes RNA bisulfite treatment, library preparation using high-fidelity polymerases, and high-throughput sequencing. Key features of BID-seq include its ability to discriminate Ψ from uridine (U) with high sensitivity and the use of deletion frequency as a quantitative digital readout to accurately determine site-specific modification stoichiometry.
+> BID-seq (bisulfite-induced deletion sequencing) is an advanced method for transcriptome-wide mapping and quantitative profiling of pseudouridine (Ψ) at single-nucleotide resolution. The approach is based on the selective reaction between bisulfite and Ψ under optimized conditions, resulting in the formation of a stable bisulfite–Ψ adduct. During reverse transcription, this adduct acts as a steric lesion that causes reverse transcriptase to bypass the modified nucleotide, thereby generating a characteristic deletion signature at the corresponding position. The workflow typically includes RNA bisulfite treatment, library preparation using high-fidelity polymerases, and high-throughput sequencing. Key features of BID-seq include its ability to discriminate Ψ from uridine (U) with high sensitivity and the use of deletion frequency as a quantitative digital readout to accurately determine site-specific modification stoichiometry.
 
 <figure style="text-align: center; margin: 2rem 0;">
     <img 
@@ -172,24 +173,17 @@ BID-seq (bisulfite-induced deletion sequencing) is an advanced method for transc
 | tRNA (m¹A, m³C, m¹G) | ARM-seq             | AlkB-facilitated RNA methylation sequencing                  |            |            |       |
 
 ---
+# 3. Upstream Processing
 
-# Data Preprocessing
-
-For more details, please see: [[NGS-21-Transcriptomics-GeneExpression]]
-
----
-
-# Upstream Processing
-
-## RIP-seq
+## 3.1 RIP-seq Pipeline
 
 For more details, please see: [[NGS-23-Transcriptomics-RNABindingProtein]]
 
-## RNA-BS-seq
+## 3.2 RNA-BS-seq Pipeline
 
 ### [meRanTK](https://github.com/icbi-lab/meRanTK)
 
-There are differences between the results of versions 1.2.1b and 1.3.0 (recommended)
+> There are differences between the results of versions 1.2.1b and 1.3.0 (recommended)
 
 ```shell
 meRanGh align -t {threads} -id {input.index} -GTF {input.gtf} \
@@ -255,7 +249,7 @@ meRanCall -p {threads} -fs5 6 -rl 150 -sc 10 -zg -md 5 -ei 0.1 -cr 0.99 -fdr 0.0
 	-bam <path_of_mapped.bam> -f <path_of_fa> -o <dir_of_output>
 ```
 
-## BID-seq
+## 3.3 BID-seq Pipeline
 
 ### [pseudoU BID-seq](https://github.com/y9c/pseudoU-BIDseq)
 
@@ -308,23 +302,24 @@ star --runThreadN {threads} --genomeDir {params.index} \
 
 ```
 
----
+# 4. Downstream Analysis
 
+---
 # Reference
 
-1. Cui, L., Ma, R., Cai, J. et al. RNA modifications: importance in immune cell biology and related diseases. Sig Transduct Target Ther 7, 334 (2022). https://doi.org/10.1038/s41392-022-01175-9
-2. Kai Li, Jinying Peng, Chengqi Yi. Sequencing methods and functional decoding of mRNA modifications. Fundamental Research. Volume 3, Issue 5. 2023. https://doi.org/10.1016/j.fmre.2023.05.010.
-3. Dominissini, D., Moshitch-Moshkovitz, S., Schwartz, S. et al. Topology of the human and mouse m6A RNA methylomes revealed by m6A-seq. Nature 485, 201–206 (2012). https://doi.org/10.1038/nature11112
-4. Meyer, Kate D. et al. Comprehensive analysis of mRNA methylation reveals enrichment in 3' UTRs and near stop codons. Cell. 2012 Jun 22;149(7):1635-46. doi: 10.1016/j.cell.2012.05.003
-5. Linder, B., Grozhik, A., Olarerin-George, A. et al. Single-nucleotide-resolution mapping of m6A and m6Am throughout the transcriptome. Nat Methods 12, 767–772 (2015). https://doi.org/10.1038/nmeth.3453
-6. Dominissini, D., Nachtergaele, S., Moshitch-Moshkovitz, S. et al. The dynamic N1-methyladenosine methylome in eukaryotic messenger RNA. Nature 530, 441–446 (2016). https://doi.org/10.1038/nature16998
-7. Li, X., Xiong, X., Wang, K. et al. Transcriptome-wide mapping reveals reversible and dynamic N1-methyladenosine methylome. Nat Chem Biol 12, 311–316 (2016). https://doi.org/10.1038/nchembio.2040
-8. Jeffrey E. Squires, Hardip R. Patel, Marco Nousch, Tennille Sibbritt, David T. Humphreys, Brian J. Parker, Catherine M. Suter, Thomas Preiss, Widespread occurrence of 5-methylcytosine in human coding and non-coding RNA, Nucleic Acids Research, Volume 40, Issue 11, 1 June 2012, Pages 5023–5033, https://doi.org/10.1093/nar/gks144
-9. Edelheit S, Schwartz S, Mumbach MR, Wurtzel O, Sorek R (2013) Transcriptome-Wide Mapping of 5-methylcytidine RNA Modifications in Bacteria, Archaea, and Yeast Reveals m5C within Archaeal mRNAs. PLOS Genetics 9(6): e1003602. https://doi.org/10.1371/journal.pgen.1003602
-10. Schwartz, Schraga et al. Transcriptome-wide Mapping Reveals Widespread Dynamic-Regulated Pseudouridylation of ncRNA and mRNA. Cell, Volume 159, Issue 1, 148 - 162.
-11. Li, X., Zhu, P., Ma, S. et al. Chemical pulldown reveals dynamic pseudouridylation of the mammalian transcriptome. Nat Chem Biol 11, 592–597 (2015). https://doi.org/10.1038/nchembio.1836
-12. Carlile, T., Rojas-Duran, M., Zinshteyn, B. et al. Pseudouridine profiling reveals regulated mRNA pseudouridylation in yeast and human cells. Nature 515, 143–146 (2014). https://doi.org/10.1038/nature13802
-13. Dai, Q., Zhang, LS., Sun, HL. et al. Quantitative sequencing using BID-seq uncovers abundant pseudouridines in mammalian mRNA at base resolution. Nat Biotechnol 41, 344–354 (2023). https://doi.org/10.1038/s41587-022-01505-w
-14. Zhang, LS., Ye, C., Ju, CW. et al. BID-seq for transcriptome-wide quantitative sequencing of mRNA pseudouridine at base resolution. Nat Protoc 19, 517–538 (2024). https://doi.org/10.1038/s41596-023-00917-5
-15. V. Khoddami,A. Yerra,T.L. Mosbruger,A.M. Fleming,C.J. Burrows,& B.R. Cairns,  Transcriptome-wide profiling of multiple RNA modifications simultaneously at single-base resolution, Proc. Natl. Acad. Sci. U.S.A. 116 (14) 6784-6789, https://doi.org/10.1073/pnas.1817334116 (2019).
-16. Cozen, A., Quartley, E., Holmes, A. et al. ARM-seq: AlkB-facilitated RNA methylation sequencing reveals a complex landscape of modified tRNA fragments. Nat Methods 12, 879–884 (2015). https://doi.org/10.1038/nmeth.3508
+> 1. Cui, L., Ma, R., Cai, J. et al. RNA modifications: importance in immune cell biology and related diseases. Sig Transduct Target Ther 7, 334 (2022). https://doi.org/10.1038/s41392-022-01175-9.
+> 2. Kai Li, Jinying Peng, Chengqi Yi. Sequencing methods and functional decoding of mRNA modifications. Fundamental Research. Volume 3, Issue 5. 2023. https://doi.org/10.1016/j.fmre.2023.05.010.
+> 3. Dominissini, D., Moshitch-Moshkovitz, S., Schwartz, S. et al. Topology of the human and mouse m6A RNA methylomes revealed by m6A-seq. Nature 485, 201–206 (2012). https://doi.org/10.1038/nature11112
+> 4. Meyer, Kate D. et al. Comprehensive analysis of mRNA methylation reveals enrichment in 3' UTRs and near stop codons. Cell. 2012 Jun 22;149(7):1635-46. doi: 10.1016/j.cell.2012.05.003
+> 5. Linder, B., Grozhik, A., Olarerin-George, A. et al. Single-nucleotide-resolution mapping of m6A and m6Am throughout the transcriptome. Nat Methods 12, 767–772 (2015). https://doi.org/10.1038/nmeth.3453
+> 6. Dominissini, D., Nachtergaele, S., Moshitch-Moshkovitz, S. et al. The dynamic N1-methyladenosine methylome in eukaryotic messenger RNA. Nature 530, 441–446 (2016). https://doi.org/10.1038/nature16998
+> 7. Li, X., Xiong, X., Wang, K. et al. Transcriptome-wide mapping reveals reversible and dynamic N1-methyladenosine methylome. Nat Chem Biol 12, 311–316 (2016). https://doi.org/10.1038/nchembio.2040
+> 8. Jeffrey E. Squires, Hardip R. Patel, Marco Nousch, Tennille Sibbritt, David T. Humphreys, Brian J. Parker, Catherine M. Suter, Thomas Preiss, Widespread occurrence of 5-methylcytosine in human coding and non-coding RNA, Nucleic Acids Research, Volume 40, Issue 11, 1 June 2012, Pages 5023–5033, https://doi.org/10.1093/nar/gks144
+> 9. Edelheit S, Schwartz S, Mumbach MR, Wurtzel O, Sorek R (2013) Transcriptome-Wide Mapping of 5-methylcytidine RNA Modifications in Bacteria, Archaea, and Yeast Reveals m5C within Archaeal mRNAs. PLOS Genetics 9(6): e1003602. https://doi.org/10.1371/journal.pgen.1003602
+> 10. Schwartz, Schraga et al. Transcriptome-wide Mapping Reveals Widespread Dynamic-Regulated Pseudouridylation of ncRNA and mRNA. Cell, Volume 159, Issue 1, 148 - 162.
+> 11. Li, X., Zhu, P., Ma, S. et al. Chemical pulldown reveals dynamic pseudouridylation of the mammalian transcriptome. Nat Chem Biol 11, 592–597 (2015). https://doi.org/10.1038/nchembio.1836
+> 12. Carlile, T., Rojas-Duran, M., Zinshteyn, B. et al. Pseudouridine profiling reveals regulated mRNA pseudouridylation in yeast and human cells. Nature 515, 143–146 (2014). https://doi.org/10.1038/nature13802
+> 13. Dai, Q., Zhang, LS., Sun, HL. et al. Quantitative sequencing using BID-seq uncovers abundant pseudouridines in mammalian mRNA at base resolution. Nat Biotechnol 41, 344–354 (2023). https://doi.org/10.1038/s41587-022-01505-w
+> 14. Zhang, LS., Ye, C., Ju, CW. et al. BID-seq for transcriptome-wide quantitative sequencing of mRNA pseudouridine at base resolution. Nat Protoc 19, 517–538 (2024). https://doi.org/10.1038/s41596-023-00917-5
+> 15. V. Khoddami,A. Yerra,T.L. Mosbruger,A.M. Fleming,C.J. Burrows,& B.R. Cairns,  Transcriptome-wide profiling of multiple RNA modifications simultaneously at single-base resolution, Proc. Natl. Acad. Sci. U.S.A. 116 (14) 6784-6789, https://doi.org/10.1073/pnas.1817334116 (2019).
+> 16. Cozen, A., Quartley, E., Holmes, A. et al. ARM-seq: AlkB-facilitated RNA methylation sequencing reveals a complex landscape of modified tRNA fragments. Nat Methods 12, 879–884 (2015). https://doi.org/10.1038/nmeth.3508.

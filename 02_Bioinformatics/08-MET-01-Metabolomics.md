@@ -9,7 +9,6 @@ tags:
   - NMR
   - Incomplete
 ---
-
 # 1. Introduction
 
 > **Metabolomics** is the comprehensive study of small-molecule metabolites in biological systems and provides a functional readout of cellular biochemical states. It involves the systematic detection, identification, and quantification of metabolites, including amino acids, lipids, carbohydrates, nucleotides, and other metabolic intermediates, using analytical platforms such as mass spectrometry (MS) and nuclear magnetic resonance (NMR) spectroscopy. The cellular metabolome is highly dynamic and reflects the integrated effects of genetic, epigenetic, environmental, and physiological factors. By characterizing metabolic alterations and pathway activity, metabolomics provides insights into cellular function, metabolic regulation, disease mechanisms, and the interactions between metabolism and other molecular processes.

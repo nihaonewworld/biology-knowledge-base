@@ -12,6 +12,7 @@ tags:
 ## 1.1 Overview
 
 > Oxford Nanopore has developed a new generation of DNA/RNA sequencing technology.
+> - J. Kasianowicz, E. Brandin, D. Branton, & D. Deamer, Characterization of individual polynucleotide molecules using a membrane channel, Proc. Natl. Acad. Sci. U.S.A. 93 (24) 13770-13773, https://doi.org/10.1073/pnas.93.24.13770 (1996).
 
 <figure style="text-align: center; margin: 2rem 0;">
     <!-- Embedded YouTube video container with responsive 16:9 aspect ratio -->
@@ -41,8 +42,8 @@ tags:
         loading="lazy"
     >
     <figcaption style="font-size: 0.9rem; color: #555; margin-top: 0.5rem;">
-        <strong>Figure 1.</strong> Principle of nanopore sequencing.<br>
-        Source: <a href="https://doi.org/10.1038/s41587-021-01108-x" target="_blank" rel="noopener noreferrer">Wang <i>et al.</i>, 2021</a>, Figure 1.
+        <strong>Figure 1.</strong> Principle of nanopore sequencing. 
+        Source: <a href="https://doi.org/10.1038/s41587-021-01108-x" target="_blank" rel="noopener noreferrer">Wang <i>et al.</i>, 2021</a>.
     </figcaption>
 </figure>
 
@@ -60,8 +61,7 @@ tags:
         (A) MspA; (B) α-hemolysin; (C) aerolysin; (D) OmpG; and
         (E) CsgG–CsgF with two constriction sites.<br>
         Reproduced from
-        <a href="https://doi.org/10.3390/mi14020459" target="_blank" rel="noopener noreferrer">MacKenzie and Argyropoulos, 2023</a>,
-        Figure 1.
+        <a href="https://doi.org/10.3390/mi14020459" target="_blank" rel="noopener noreferrer">MacKenzie and Argyropoulos, 2023</a>.
     </figcaption>
 </figure>
 

@@ -7,39 +7,121 @@ Modified: 2026-01-19
 ---
 # 1. Introduction
 
-> AI-driven Protein Design represents a transformative paradigm in structural biology and macromolecular engineering, transitioning the field from the empirical modification of natural proteins to the **de novo generation of entirely novel molecular structures**. This technology fundamentally operates across two interconnected computational vectors: backbone generation, which utilizes **geometric diffusion models** (e.g., RFdiffusion) to sculpt stable, target-specific 3D scaffolds, and sequence design (inverse folding), which leverages **deep graph neural networks** (e.g., ProteinMPNN) to identify optimal amino acid sequences that precisely fold into those scaffolds. Enriched by large protein language models (pLMs) that decode evolutionary syntax and verified in silico through high-fidelity structural predictors, this programmable approach bypasses the screening constraints of traditional directed evolution.
-
-## 1.1 Structure Prediction
+## 1.1 Protein Structure Prediction
 
 > Structure Prediction addresses the fundamental biological challenge of mapping a linear amino acid sequence to its native three-dimensional conformation (Sequence $\rightarrow$ Structure). Grounded historically in Anfinsen's dogma, which posits that a protein's tertiary structure is uniquely determined by its primary sequence, the field has been revolutionized by deep learning architectures such as AlphaFold and ESMFold. By integrating evolutionary information from multiple sequence alignments (MSAs) with spatial attention mechanisms, modern algorithms can rapidly predict atomic coordinates with near-experimental accuracy. This capability is pivotal for elucidating molecular mechanisms, characterizing target-ligand interactions, and providing the structural foundations necessary for modern rational drug design.
 
-## 1.2 Inverse Folding
+## 1.2 Protein Engineering
 
+> Protein engineering
+
+## 1.3 Protein design
+
+> **AI-driven Protein Design** represents a transformative paradigm in structural biology and macromolecular engineering, transitioning the field from the empirical modification of natural proteins to the **de novo generation of entirely novel molecular structures**. This technology fundamentally operates across two interconnected computational vectors: backbone generation, which utilizes **geometric diffusion models** (e.g., RFdiffusion) to sculpt stable, target-specific 3D scaffolds, and sequence design (inverse folding), which leverages **deep graph neural networks** (e.g., ProteinMPNN) to identify optimal amino acid sequences that precisely fold into those scaffolds. Enriched by large protein language models (pLMs) that decode evolutionary syntax and verified in silico through high-fidelity structural predictors, this programmable approach bypasses the screening constraints of traditional directed evolution.
 > Inverse Folding, often referred to as fixed-backbone protein design, solves the mathematical reverse of the structure prediction problem by mapping a target three-dimensional backbone topology to viable amino acid sequences (Structure $\rightarrow$ Sequence). Given a specific geometric scaffold, inverse folding algorithms navigate a vast combinatorial sequence space to identify primary structures optimized to stabilize the desired fold while minimizing energetic frustration. Contemporary methodologies rely heavily on geometric graph neural networks (GNNs), such as ProteinMPNN, which treat the protein backbone as a spatial graph and utilize message-passing operations to condition sequence selection on local structural environments. This technology serves as a cornerstone for de novo protein engineering, enabling the customized creation of therapeutics, biosensors, and biocatalysts with unprecedented structural fidelity.
 
-## 1.3 Application
+## 1.4 Application
 
 > 1. Drug Discovery:
 > 2. Vaccine Development: Rapid antigen design
 > 3. Enzyme Engineering: Custom catalysts for industrial processes
 > 4. Gene Therapy: Optimized delivery vectors
 
-## Commercial  Platform
-
-> 1. [Cradle](https://www.cradle.bio/)
-
 ---
-# *Workflow 1:* Protein Design
+# 2. Protein Structure Prediction
+
+## 2.1 Transformer Architecture
+
+### a). [AlphaFold3](https://github.com/google-deepmind/alphafold3) & [AlphaFold2](https://github.com/google-deepmind/alphafold)
+
+<figure style="text-align: center; margin: 2rem 0;">
+    <img 
+        src="https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41586-021-03819-2/MediaObjects/41586_2021_3819_Fig1_HTML.png" 
+        alt="AlphaFold neural network model architecture and data processing pipeline"
+        style="max-width: 100%; height: auto; border-radius: 4px;"
+        loading="lazy"
+    >
+    <figcaption style="font-size: 0.9rem; color: #555; margin-top: 0.5rem;">
+        <strong>Figure.</strong> AlphaFold Model Architecture. 
+        Adapted from <a href="https://doi.org/10.1038/s41586-021-03819-2" target="_blank" rel="noopener noreferrer">Jumper et al. (2021)</a>, <i>Nature</i>.
+    </figcaption>
+</figure>
+
+<figure style="text-align: center; margin: 2rem 0;">
+    <img 
+        src="https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41586-024-07487-w/MediaObjects/41586_2024_7487_Fig1_HTML.png" 
+        alt="AlphaFold 3 neural network model architecture and biomolecular interaction prediction pipeline"
+        style="max-width: 100%; height: auto; border-radius: 4px;"
+        loading="lazy"
+    >
+    <figcaption style="font-size: 0.9rem; color: #555; margin-top: 0.5rem;">
+        <strong>Figure.</strong> AlphaFold 3 Model Architecture. 
+        Adapted from <a href="https://doi.org/10.1038/s41586-024-07487-w" target="_blank" rel="noopener noreferrer">Abramson et al. (2024)</a>, <i>Nature</i>.
+    </figcaption>
+</figure>
+
+> While AlphaFold 2 requires downloading roughly 556 GB of compressed databases that expand to over 2.6 TB, AlphaFold 3 requires a 252 GB download that extracts to about 630 GB (needing up to 1 TB of total disk space). Local installation for both versions involves cloning their GitHub repositories and configuring Docker environments, but AlphaFold 3 demands exceptionally high-end hardware, such as an NVIDIA GPU with Compute Capability 8.0+ (e.g., A100/H100) and at least 64 GB of RAM. Given these intense local system requirements, it is strongly recommended to use the free, web-based **[AlphaFold Server](https://alphafoldserver.com/)** rather than configuring it yourself.
+> 
+> - Jumper, J., Evans, R., Pritzel, A. *et al.* Highly accurate protein structure prediction with AlphaFold. *Nature* **596**, 583–589 (2021). https://doi.org/10.1038/s41586-021-03819-2.
+> - Abramson, J., Adler, J., Dunger, J. *et al.* Accurate structure prediction of biomolecular interactions with AlphaFold 3. *Nature* **630**, 493–500 (2024). https://doi.org/10.1038/s41586-024-07487-w.
+> - [The Illustrated AlphaFold](https://elanapearl.github.io/blog/2024/the-illustrated-alphafold/)
+
+### b). [ColabFold](https://github.com/sokrypton/colabfold)
+
+> `ColabFold` offers accelerated prediction of protein structures and complexes by combining the fast homology search of MMseqs2 with AlphaFold2 or RoseTTAFold.
+> - Mirdita, M., Schütze, K., Moriwaki, Y. _et al._ ColabFold: making protein folding accessible to all. _Nat Methods_ **19**, 679–682 (2022). https://doi.org/10.1038/s41592-022-01488-1.
+
+### c). [Boltz-2](https://github.com/jwohlwend/boltz)
+
+> `Boltz` is a family of models for biomolecular interaction prediction.
+> - Jeremy Wohlwend et al., Boltz-1 Democratizing Biomolecular Interaction Modeling. bioRxiv 2024.11.19.624167; doi: https://doi.org/10.1101/2024.11.19.624167.
+> - Saro Passaro et al., Boltz-2: Towards Accurate and Efficient Binding Affinity Prediction. bioRxiv 2025.06.14.659707; doi: https://doi.org/10.1101/2025.06.14.659707.
+
+### Others
+
+> [RoseTTAFold](https://github.com/RosettaCommons/RoseTTAFold): Accurate prediction of protein structures and interactions using a 3-track network. 
+> - Minkyung Baek et al., Accurate prediction of protein structures and interactions using a three-track neural network. Science 373, 871-876 (2021). DOI:10.1126/science.abj8754.
+> [RoseTTAFold All-Atom](https://github.com/baker-laboratory/RoseTTAFold-All-Atom)
+> - Rohith Krishna et al., Generalized biomolecular modeling and design with RoseTTAFold All-Atom. Science 384, eadl2528 (2024). DOI:10.1126/science.adl2528.
+> [ESMFold2](https://github.com/Biohub/esm) & [ESMFold](https://github.com/facebookresearch/ESM):
+> - Zeming Lin et al., Evolutionary-scale prediction of atomic-level protein structure with a language model. Science 379, 1123-1130 (2023). DOI:10.1126/science.ade2574.
+> - Salvatore Candido et al., Language Modeling Materializes a World Model of Protein Biology. bioRxiv 2026.06.03.729735; doi: https://doi.org/10.64898/2026.06.03.729735.
+> [ProstT5](https://github.com/mheinzinger/ProstT5):
+> - A. Elnaggar et al., ProtTrans: Toward Understanding the Language of Life Through Self-Supervised Learning. in IEEE Transactions on Pattern Analysis and Machine Intelligence, vol. 44, no. 10, pp. 7112-7127, 1 Oct. 2022, doi: 10.1109/TPAMI.2021.3095381.
+> etc.
+
+## 2.2 Homology Modeling
+
+### [MODELLER](https://salilab.org/modeller/)
+
+> `Modeller` is a program for homology or comparative modeling of protein three-dimensional structures
+
+```shell
+# Prepare Input Files (RFdiffusion)
+python ./utils/prepare_inputs.py --scaffold-pdb={input.pdb} --sequence-file={input.fa}
+# Create MODELLER Script
+python ./utils/build_model.py
+# Analyse Generated Models
+python ./utils/analyse_models.py
+# Validate the Best Model
+python ./utils/validate_best_model.py
+# Visualise the Final Model
+PyMOL ...
+# Export Final Results
+python ./utils/export_results.py
+```
+
+# 3. Protein Design
 
 > From Structure Generation to Full Atomic Models
 
-## 1. Backbone Generation
+## 3.1 Backbone Generation
 
 > Use diffusion models such as RFdiffusion to "hallucinate" new structures by denoising random atomic configurations until a viable structure emerges.
 
 ### a). [RFdiffusion](https://github.com/RosettaCommons/RFdiffusion)
 
-> RFdiffusion is a generative model for protein structure design based on denoising diffusion probabilistic models.
+> `RFdiffusion` is a generative model for protein structure design based on denoising diffusion probabilistic models.
 > - Watson, J.L., Juergens, D., Bennett, N.R. *et al.* De novo design of protein structure and function with RFdiffusion. *Nature* **620**, 1089–1100 (2023). https://doi.org/10.1038/s41586-023-06415-8.
 
 <figure style="text-align: center; margin: 2rem 0;">
@@ -111,7 +193,7 @@ python ./utils/prepare_scaffold.py --input_pdb={input.pdb} --output_pdb={output.
 
 > Chroma is a generative model for designing proteins programmatically.
 
-## 2. Sequence Design
+## 3.2 Sequence Design
 
 > Utilize tools like ProteinMPNN to find the specific amino acid sequence that will fold into the generated backbone structure.
 
@@ -154,67 +236,9 @@ python validate_design.py --sequences-file={input.fa} --structure-file={input.pd
 python extract_best_sequence.py --input_fasta={input.fa} --output_fasta={output.fa}
 ```
 
-## 3. Structure Validation
+## 3.3 Structure Validation
 
-### a). [AlphaFold3](https://github.com/google-deepmind/alphafold3) & [AlphaFold2](https://github.com/google-deepmind/alphafold)
-
-<figure style="text-align: center; margin: 2rem 0;">
-    <img 
-        src="https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41586-021-03819-2/MediaObjects/41586_2021_3819_Fig1_HTML.png" 
-        alt="AlphaFold neural network model architecture and data processing pipeline"
-        style="max-width: 100%; height: auto; border-radius: 4px;"
-        loading="lazy"
-    >
-    <figcaption style="font-size: 0.9rem; color: #555; margin-top: 0.5rem;">
-        <strong>Figure.</strong> AlphaFold Model Architecture. 
-        Adapted from <a href="https://doi.org/10.1038/s41586-021-03819-2" target="_blank" rel="noopener noreferrer">Jumper et al. (2021)</a>, <i>Nature</i>.
-    </figcaption>
-</figure>
-
-<figure style="text-align: center; margin: 2rem 0;">
-    <img 
-        src="https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41586-024-07487-w/MediaObjects/41586_2024_7487_Fig1_HTML.png" 
-        alt="AlphaFold 3 neural network model architecture and biomolecular interaction prediction pipeline"
-        style="max-width: 100%; height: auto; border-radius: 4px;"
-        loading="lazy"
-    >
-    <figcaption style="font-size: 0.9rem; color: #555; margin-top: 0.5rem;">
-        <strong>Figure.</strong> AlphaFold 3 Model Architecture. 
-        Adapted from <a href="https://doi.org/10.1038/s41586-024-07487-w" target="_blank" rel="noopener noreferrer">Abramson et al. (2024)</a>, <i>Nature</i>.
-    </figcaption>
-</figure>
-
-> While AlphaFold 2 requires downloading roughly 556 GB of compressed databases that expand to over 2.6 TB, AlphaFold 3 requires a 252 GB download that extracts to about 630 GB (needing up to 1 TB of total disk space). Local installation for both versions involves cloning their GitHub repositories and configuring Docker environments, but AlphaFold 3 demands exceptionally high-end hardware, such as an NVIDIA GPU with Compute Capability 8.0+ (e.g., A100/H100) and at least 64 GB of RAM. Given these intense local system requirements, it is strongly recommended to use the free, web-based **[AlphaFold Server](https://alphafoldserver.com/)** instead of configuring it yourself.
-> - Jumper, J., Evans, R., Pritzel, A. *et al.* Highly accurate protein structure prediction with AlphaFold. *Nature* **596**, 583–589 (2021). https://doi.org/10.1038/s41586-021-03819-2.
-> - Abramson, J., Adler, J., Dunger, J. *et al.* Accurate structure prediction of biomolecular interactions with AlphaFold 3. *Nature* **630**, 493–500 (2024). https://doi.org/10.1038/s41586-024-07487-w.
-> - [The Illustrated AlphaFold](https://elanapearl.github.io/blog/2024/the-illustrated-alphafold/)
-
-### b). [MODELLER](https://salilab.org/modeller/)
-
-> Modeller is a program for homology or comparative modeling of protein three-dimensional structures
-
-```shell
-# Prepare Input Files (RFdiffusion)
-python ./utils/prepare_inputs.py --scaffold-pdb={input.pdb} --sequence-file={input.fa}
-# Create MODELLER Script
-python ./utils/build_model.py
-# Analyse Generated Models
-python ./utils/analyse_models.py
-# Validate the Best Model
-python ./utils/validate_best_model.py
-# Visualise the Final Model
-PyMOL ...
-# Export Final Results
-python ./utils/export_results.py
-```
-
-### c). Other
-
-> 1. [RoseTTAFold](https://github.com/RosettaCommons/RoseTTAFold)
-> 2. [RoseTTAFold All-Atom](https://github.com/baker-laboratory/RoseTTAFold-All-Atom)
-> 3. [ESMFold](https://github.com/facebookresearch/ESM)
-
-## 4. Experimental Validation
+## 3.4 Experimental Validation
 
 > The designed sequences are synthesized in a lab to verify their function and structure.
 > 1. Gene synthesis and vector construction
@@ -223,10 +247,9 @@ python ./utils/export_results.py
 > 4. Characterization
 
 ---
-
 # Infrastructure & Toolkit
 
-## 1). [Foundry](https://github.com/RosettaCommons/foundry)
+## a). [Foundry](https://github.com/RosettaCommons/foundry)
 
 > Foundry provides tooling and infrastructure for using and training all classes of models for protein design, including design (RFD3), inverse folding (ProteinMPNN) and protein folding (RF3).
 
@@ -236,6 +259,11 @@ python ./utils/export_results.py
 > 1. [UniProt](https://www.uniprot.org/): The Universal Protein Resource (UniProt) is a comprehensive, high-quality, and freely accessible repository that integrates **protein sequence data with detailed functional annotations**.
 > 2. [PDB](https://www.rcsb.org/): The RCSB Protein Data Bank (RCSB PDB) serves as a global archive for **the three-dimensional (3D) structural data of macromolecular complexes**, including proteins, DNA, and RNA.
 > 3. [DSSP](https://github.com/PDB-REDO/dssp): DSSP (Dictionary of Secondary Structure in Proteins) is an algorithm originally designed by Wolfgang Kabsch and Chris Sander to standardise secondary structure assigment based on atomic coordinates.
+
+---
+# Platform
+
+> 1. [Cradle](https://www.cradle.bio/)
 
 ---
 # Reference

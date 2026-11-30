@@ -171,11 +171,17 @@ tags:
 ---
 # 3. Fundamentals
 
-### [PacBio & Bioconda](https://github.com/PacificBiosciences/pbbioconda)
+> [PacBio & Bioconda](https://github.com/PacificBiosciences/pbbioconda): PacBio® tools distributed via [Bioconda](https://bioconda.github.io/)
 
-> PacBio® tools distributed via [Bioconda](https://bioconda.github.io/)
+```shell
+conda install -c bioconda package_name
+```
 
 # 4. Primary Processing
+
+```shell
+fasterq-dump {input.sra} --threads {threads} --table SEQUENCE --outdir {output.dir}
+```
 
 ## 4.1 HiFi Read Generation
 
@@ -184,7 +190,23 @@ tags:
 > CCS combines multiple subreads of the same SMRTbell molecule using a statistical model to produce one highly accurate consensus sequence, also called a HiFi read, along with base quality values.
 
 ```shell
-ccs --reportFile {output.report} {input.subreads.bam} {output.hifi.bam}
+ccs -j {threads} --reportFile {output.dir} --min-length 50 \
+	{input.subreads.bam} {output.hifi.bam}
+```
+
+## 4.2 Quality Control
+
+```shell
+conda install -c conda-forge -c bioconda fastplong
+
+# fastplong
+samtools fastq -@ {threads} {input.basecalls.bam} | \
+	pigz -p {threads} > {output.fq.gz}
+samtools fastq -@ {threads} -F 0x900 \
+	-0 {output.fq.gz} {input.aligned.bam}
+
+fastplong -w {threads} -A -Q -L -i {input.fq.gz} \
+	-h {output.report.html} -j {output.report.json}
 ```
 
 # 5. DNA Sequencing Analysis
@@ -219,7 +241,7 @@ flye --threads {threads} --pacbio-raw {input.fq} --out-dir {output.dir}
 flye --threads {threads} --pacbio-hifi {input.fq} --out-dir {output.dir}
 ```
 
-#### c). [hifiasm](https://github.com/chhylp123/hifiasm)
+#### c). [Hifiasm](https://github.com/chhylp123/hifiasm)
 
 > hifiasm is a fast haplotype-resolved de novo assembler initially designed for PacBio HiFi reads. Its latest release could support the telomere-to-telomere assembly by utilizing ultralong Oxford Nanopore reads.
 
@@ -267,17 +289,20 @@ java -Xmx100G -jar pilon.jar --genome asm_polished.fasta --frags illumina.bam --
 
 #### Others
 
-> 1. [FMLRC](https://github.com/holtjma/fmlrc) and [FMLRC2](https://github.com/HudsonAlpha/fmlrc2), or FM-index Long Read Corrector, is a tool for performing hybrid correction of long read sequencing using the BWT and FM-index of short-read sequencing data. Wang, J.R., Holt, J., McMillan, L. _et al._ FMLRC: Hybrid long read error correction using an FM-index. _BMC Bioinformatics_ **19**, 50 (2018). https://doi.org/10.1186/s12859-018-2051-3. Q X Charles Mak, Ryan R Wick, James Matthew Holt, Jeremy R Wang, Polishing De Novo Nanopore Assemblies of Bacteria and Eukaryotes With FMLRC2, _Molecular Biology and Evolution_, Volume 40, Issue 3, March 2023, msad048, [https://doi.org/10.1093/molbev/msad048](https://doi.org/10.1093/molbev/msad048).
-> 2. [LoRDEC](http://atgc.lirmm.fr/lordec) is a program to correct sequencing errors in long reads from 3rd generation sequencing with high error rate, and is especially intended for PacBio reads. It uses a hybrid strategy, meaning that it uses two sets of reads: the reference read set, whose error rate is assumed to be small, and the PacBio read set, which is then corrected using the reference set. Typically, the reference set contains Illumina reads. Leena Salmela, Eric Rivals, LoRDEC: accurate and efficient long read error correction, _Bioinformatics_, Volume 30, Issue 24, December 2014, Pages 3506–3514, [https://doi.org/10.1093/bioinformatics/btu538](https://doi.org/10.1093/bioinformatics/btu538).
+> 1. [FMLRC](https://github.com/holtjma/fmlrc) and [FMLRC2](https://github.com/HudsonAlpha/fmlrc2), or FM-index Long Read Corrector, is a tool for performing hybrid correction of long read sequencing using the BWT and FM-index of short-read sequencing data.
+> 	- Wang, J.R., Holt, J., McMillan, L. _et al._ FMLRC: Hybrid long read error correction using an FM-index. _BMC Bioinformatics_ **19**, 50 (2018). https://doi.org/10.1186/s12859-018-2051-3.
+> 	- Q X Charles Mak, Ryan R Wick, James Matthew Holt, Jeremy R Wang, Polishing De Novo Nanopore Assemblies of Bacteria and Eukaryotes With FMLRC2, _Molecular Biology and Evolution_, Volume 40, Issue 3, March 2023, msad048, [https://doi.org/10.1093/molbev/msad048](https://doi.org/10.1093/molbev/msad048).
+> 2. [LoRDEC](http://atgc.lirmm.fr/lordec) is a program to correct sequencing errors in long reads from 3rd generation sequencing with high error rate, and is especially intended for PacBio reads. It uses a hybrid strategy, meaning that it uses two sets of reads: the reference read set, whose error rate is assumed to be small, and the PacBio read set, which is then corrected using the reference set. Typically, the reference set contains Illumina reads.
+> 	- Leena Salmela, Eric Rivals, LoRDEC: accurate and efficient long read error correction, _Bioinformatics_, Volume 30, Issue 24, December 2014, Pages 3506–3514, [https://doi.org/10.1093/bioinformatics/btu538](https://doi.org/10.1093/bioinformatics/btu538).
 > 3. etc.
 
 ### 5.1.3 Evaluate Assembly
 
- >1. [QUAST](https://github.com/ablab/quast): QUAST stands for QUality ASsessment Tool. It evaluates genome/metagenome assemblies by computing various metrics. (v5.3.0, 2024-11-10)
+> 1. [QUAST](https://github.com/ablab/quast): QUAST stands for QUality ASsessment Tool. It evaluates genome/metagenome assemblies by computing various metrics. (v5.3.0, 2024-11-10)
 > 2. [BUSCO](https://gitlab.com/ezlab/busco): Assessing genome assembly and annotation completeness with single-copy orthologs. (v6.0.0, 2025-08-01)
-> 3. [MUMmer](https://github.com/mummer4/mummer): MUMmer is a versatile alignment tool for DNA and protein sequences. (v4.0.1, 2025-02-04)
+> 3. [MUMmer](https://github.com/mummer4/mummer) is a versatile alignment tool for DNA and protein sequences. (v4.0.1, 2025-02-04)
 > 4. [dotPlotly](https://github.com/tpoorten/dotPlotly): Create an interactive dot plot from mummer output OR PAF format. R script (v, 2018)
-> 5. [BRIG - BLAST Ring Image Generator](https://github.com/happykhan/BRIG): BRIG is a cross-platform (Windows/Mac/Linux) application that displays circular comparison images of multiple genomes using BLAST. It is designed to handle genome assembly data and can show similarity, coverage, annotations and more as concentric rings around a reference sequence. (GUI, v1.0.0, 2026-02-23)
+> 5. [BRIG](https://github.com/happykhan/BRIG) (BLAST Ring Image Generator) is a cross-platform (Windows/Mac/Linux) application that displays circular comparison images of multiple genomes using BLAST. It is designed to handle genome assembly data and can show similarity, coverage, annotations and more as concentric rings around a reference sequence. (GUI, v1.0.0, 2026-02-23)
 
 ### 5.1.4 Genome Annotation
 
@@ -491,6 +516,20 @@ isoquant -t {threads} --data_type pacbio_ccs --fl_data \
 ```
 
 ## 6.3 Alternative Splicing
+
+### a). [SUPPA2](https://github.com/comprna/SUPPA)
+
+> SUPPA is a flexible and powerful tool to study splicing at the transcript isoform or at the local alternative splicing event level, across multiple conditions, and at high speed and accuracy.
+> - Trincado, J.L., Entizne, J.C., Hysenaj, G. _et al._ SUPPA2: fast, accurate, and uncertainty-aware differential splicing analysis across multiple conditions. _Genome Biol_ **19**, 40 (2018). https://doi.org/10.1186/s13059-018-1417-1.
+
+```shell
+conda install -c bioconda suppa
+
+python suppa.py generateEvents -f ioe -e SE SS MX RI FL \
+	-i {input.ref.gtf} -o {output.events}
+
+python suppa.py psiPerIsoform ...
+```
 
 ## 6.4 Single-cell Iso-Seq
 

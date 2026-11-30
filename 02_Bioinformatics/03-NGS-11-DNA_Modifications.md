@@ -1,5 +1,5 @@
 ---
-Title: DNA Methylation
+Title: DNA Modifications
 Author: Cao Qiang
 Email: qiangcao2014@gmail.com
 Created: 2020-11-01
@@ -9,19 +9,17 @@ Tags:
   - RRBS
   - oxBS
 ---
-# Introduction
+# 1. Introduction
 
-## 1. Definition
+## 1.1 Definition
 
-**DNA methylation** is a major epigenetic modification that regulates gene expression without altering the underlying DNA sequence. It is established by the covalent addition of a methyl group ($-CH_3$) to the 5-carbon position of cytosine, producing 5-methylcytosine (5mC). **In mammalian somatic cells, DNA methylation occurs predominantly at CpG dinucleotides and is catalyzed by DNA methyltransferases (DNMTs), which use S-adenosylmethionine (SAM) as the methyl donor.** DNA methylation plays essential roles in **transcriptional regulation, genomic imprinting, X-chromosome inactivation, transposable element silencing, and the maintenance of genome stability**. It generally represses gene transcription by reducing the accessibility of regulatory DNA elements, inhibiting transcription factor binding, and recruiting methyl-CpG-binding proteins that promote chromatin condensation.
+> **DNA methylation** is a major epigenetic modification that regulates gene expression without altering the underlying DNA sequence. It is established by the covalent addition of a methyl group ($-CH_3$) to the 5-carbon position of cytosine, producing 5-methylcytosine (5mC). **In mammalian somatic cells, DNA methylation occurs predominantly at CpG dinucleotides and is catalyzed by DNA methyltransferases (DNMTs), which use S-adenosylmethionine (SAM) as the methyl donor.** DNA methylation plays essential roles in **transcriptional regulation, genomic imprinting, X-chromosome inactivation, transposable element silencing, and the maintenance of genome stability**. It generally represses gene transcription by reducing the accessibility of regulatory DNA elements, inhibiting transcription factor binding, and recruiting methyl-CpG-binding proteins that promote chromatin condensation.
+> 
+> 1. 5-Methylcytosine (5mC)
+> 2. 5-Hydroxymethylcytosine (5hmC)
+> 3. N(6)-methyladenine (6mA)
 
-### 5-Methylcytosine (5mC)
-
-### 5-Hydroxymethylcytosine (5hmC)
-
-### N(6)-methyladenine (6mA)
-
-## 2. Regulation Mechanism
+## 1.2 Regulation Mechanism
 
 <figure style="text-align: center; margin: 1em 0;">
     <img src="../99_Assets/images/dna_methylation_as_an_epigenetic_mechanism_of_gene_expression_regulation.jpg" 
@@ -61,18 +59,17 @@ Tags:
 > **CpG shores:** ~2Kb from islands, 75% of tissuespecifc differentially methylated regions found in shores. Methylation in shores shows higher correlation with gene expression than CpG islands.
 > **CpG shelves:** ~4Kb from islands.
 
-## 3. Biological Functions
+## 1.3 Biological Functions
 
 ---
+# 2. Experimental Design
 
-# Experimental Design
-
-## 1. DNA Methylation Array
+## 2.1 DNA Methylation Array
 
 > 1. Illumina HumanMethylation450 BeadChip (450k): [Platform GPL13534](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL13534)
 > 2. Infinium MethylationEPIC (850k): [Platform GPL21145](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL21145)
 
-## 2. Sequencing Technologies
+## 2.2 Sequencing Technologies
 
 <figure style="text-align: center; margin: 1em 0;">
     <img src="../99_Assets/images/dna_methylation_sequencing_technologies.png" 
@@ -83,13 +80,13 @@ Tags:
     </figcaption>
 </figure>
 
-### (1). WGBS
+### a). WGBS
 
-**WGBS** (Whole-Genome Bisulfite Sequencing) is a **gold-standard** approach for comprehensive profiling of the DNA methylome, specifically 5-methylcytosine (5mC), at single-nucleotide resolution across the genome. The method is based on sodium bisulfite–mediated deamination, in which unmethylated cytosines (C) are converted to uracils (U), whereas methylated cytosines (5mC) are resistant to conversion and remain unchanged. During subsequent PCR amplification, uracils are read as thymines (T), enabling determination of methylation status through alignment of sequencing reads to a reference genome. A principal advantage of WGBS is its ability to generate an unbiased, genome-wide methylation landscape. However, the approach is resource-intensive, requiring substantial sequencing depth and computational capacity, and the harsh bisulfite treatment can cause considerable DNA degradation.
+> **WGBS** (Whole-Genome Bisulfite Sequencing) is a **gold-standard** approach for comprehensive profiling of the DNA methylome, specifically 5-methylcytosine (5mC), at single-nucleotide resolution across the genome. The method is based on sodium bisulfite–mediated deamination, in which unmethylated cytosines (C) are converted to uracils (U), whereas methylated cytosines (5mC) are resistant to conversion and remain unchanged. During subsequent PCR amplification, uracils are read as thymines (T), enabling determination of methylation status through alignment of sequencing reads to a reference genome. A principal advantage of WGBS is its ability to generate an unbiased, genome-wide methylation landscape. However, the approach is resource-intensive, requiring substantial sequencing depth and computational capacity, and the harsh bisulfite treatment can cause considerable DNA degradation.
 
-### (2). RRBS
+### b). RRBS
 
-*RRBS* (Reduced Representation Bisulfite Sequencing) is a cost-effective, high-throughput method for profiling the DNA methylome by selectively enriching CpG-rich regions, including promoters and CpG islands. The approach relies on digestion of genomic DNA with a methylation-insensitive restriction enzyme—typically MspI, which recognizes the CCGG motif—thereby generating defined fragment subsets. Following size selection (typically 40–220 bp), the fragments undergo bisulfite conversion and are subsequently sequenced in high throughput. A key advantage of RRBS is its capacity to achieve high-depth coverage of biologically relevant regulatory regions while requiring only ~1% of the sequencing output needed for whole-genome bisulfite sequencing (WGBS). However, by design, its reduced genomic representation results in limited coverage of CpG-poor regions, including many gene bodies, distal enhancers, and repetitive elements.
+> **RRBS** (Reduced Representation Bisulfite Sequencing) is a cost-effective, high-throughput method for profiling the DNA methylome by selectively enriching CpG-rich regions, including promoters and CpG islands. The approach relies on digestion of genomic DNA with a methylation-insensitive restriction enzyme—typically MspI, which recognizes the CCGG motif—thereby generating defined fragment subsets. Following size selection (typically 40–220 bp), the fragments undergo bisulfite conversion and are subsequently sequenced in high throughput. A key advantage of RRBS is its capacity to achieve high-depth coverage of biologically relevant regulatory regions while requiring only ~1% of the sequencing output needed for whole-genome bisulfite sequencing (WGBS). However, by design, its reduced genomic representation results in limited coverage of CpG-poor regions, including many gene bodies, distal enhancers, and repetitive elements.
 
 <figure style="text-align: center; margin: 2rem 0;">
     <img 
@@ -104,11 +101,11 @@ Tags:
     </figcaption>
 </figure>
 
-### (3). oxBS
+### c). oxBS
 
-Oxidative bisulfite sequencing (oxBS-seq) is a quantitative epigenomic method developed to distinguish 5-methylcytosine (5mC) from 5-hydroxymethylcytosine (5hmC) at single-base resolution. It addresses a key limitation of conventional bisulfite sequencing (BS-seq), which does not discriminate between these two cytosine modifications. In oxBS-seq, a selective chemical oxidant, typically potassium perruthenate (KRuO₄), converts 5hmC to 5-formylcytosine (5fC). During subsequent bisulfite treatment, 5fC is deaminated to uracil and subsequently read as thymine after PCR amplification, whereas 5mC remains resistant and is retained as cytosine. The experimental design involves performing standard BS-seq and oxBS-seq in parallel; subtraction of the oxBS-derived signal (representing 5mC alone) from the BS-seq signal (representing 5mC + 5hmC) enables quantitative inference of the genomic distribution and abundance of 5hmC. A principal advantage of oxBS-seq is its capacity to generate a bona fide 5mC map, thereby facilitating mechanistic studies of DNA methylation dynamics and active demethylation pathways.
+> Oxidative bisulfite sequencing (oxBS-seq) is a quantitative epigenomic method developed to distinguish 5-methylcytosine (5mC) from 5-hydroxymethylcytosine (5hmC) at single-base resolution. It addresses a key limitation of conventional bisulfite sequencing (BS-seq), which does not discriminate between these two cytosine modifications. In oxBS-seq, a selective chemical oxidant, typically potassium perruthenate (KRuO₄), converts 5hmC to 5-formylcytosine (5fC). During subsequent bisulfite treatment, 5fC is deaminated to uracil and subsequently read as thymine after PCR amplification, whereas 5mC remains resistant and is retained as cytosine. The experimental design involves performing standard BS-seq and oxBS-seq in parallel; subtraction of the oxBS-derived signal (representing 5mC alone) from the BS-seq signal (representing 5mC + 5hmC) enables quantitative inference of the genomic distribution and abundance of 5hmC. A principal advantage of oxBS-seq is its capacity to generate a bona fide 5mC map, thereby facilitating mechanistic studies of DNA methylation dynamics and active demethylation pathways.
 
-### (4). Others
+### Others
 
 > 1. Methylated DNA immunoprecipitation sequencing (MeDIP-seq)
 > 2. TET-assisted bisulfite sequencing (TAB-seq)

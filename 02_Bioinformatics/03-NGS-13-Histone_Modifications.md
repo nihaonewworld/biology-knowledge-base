@@ -1,5 +1,5 @@
 ---
-Title: Histone Modification
+Title: Histone Modifications
 Author: Cao Qiang
 Email: qiangcao2014@gmail.com
 Created: 2020-11-01
