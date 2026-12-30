@@ -1,0 +1,24 @@
+# Paths are relative to the directory where Nextflow is launched.
+layout: PE
+input_dir: 01_fastq
+output_dir: 02_output
+genome: ~/reference/Mus_musculus/mm10
+threads: 6
+
+is_rm_rna: false
+rna_type: rrna
+library_strand: unstranded
+ercc: false
+
+trim_tool: trim_galore
+min_read_len: 36
+max_read_len: null
+adapters: null
+trim_params: null
+
+align_tool: star
+align_params: null
+count_tool: [featureCounts, htseq]
+count_params: "-B"
+quant_tool: [salmon, kallisto]
+denovo_tool: null

@@ -39,4 +39,6 @@ Corrections and suggestions are welcome through [GitHub Issues](https://github.c
 
 ## License
 
-Original material is available under the [MIT License](LICENSE), unless otherwise stated. Third-party materials remain subject to their respective licenses and terms.
+Unless otherwise stated, the original content and code in this version are available under a custom [MIT Non-Commercial License (MIT-NC)](LICENSE). You may use, modify, and share them for non-commercial purposes if you retain the copyright notice and license. Commercial use requires prior written permission from the copyright holder.
+
+Third-party materials remain subject to their respective licenses and terms. For earlier versions, see the license included in the corresponding release or commit.

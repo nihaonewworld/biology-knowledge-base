@@ -1,0 +1,14 @@
+assay: wgs
+samples: samples.tsv
+output_dir: results
+reference: ref/genome.fa
+known_sites:
+  - ref/dbsnp.vcf.gz
+  - ref/known_indels.vcf.gz
+threads: 6
+markdup_mem_mb: 6144
+emit_gvcf: false
+
+# Required for WES. Supply Picard interval lists for the actual capture design.
+targets: ref/targets.interval_list
+baits: ref/baits.interval_list

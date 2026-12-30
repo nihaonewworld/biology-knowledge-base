@@ -60,35 +60,53 @@ Modified: 2026-01-19
     </figcaption>
 </figure>
 
-> While AlphaFold 2 requires downloading roughly 556 GB of compressed databases that expand to over 2.6 TB, AlphaFold 3 requires a 252 GB download that extracts to about 630 GB (needing up to 1 TB of total disk space). Local installation for both versions involves cloning their GitHub repositories and configuring Docker environments, but AlphaFold 3 demands exceptionally high-end hardware, such as an NVIDIA GPU with Compute Capability 8.0+ (e.g., A100/H100) and at least 64 GB of RAM. Given these intense local system requirements, it is strongly recommended to use the free, web-based **[AlphaFold Server](https://alphafoldserver.com/)** rather than configuring it yourself.
+> [`AlphaFold Server`](https://alphafoldserver.com/)
+> `AlphaFold-Multimer`
+> [`ColabFold`](https://github.com/sokrypton/colabfold) offers accelerated prediction of protein structures and complexes by combining the fast homology search of MMseqs2 with AlphaFold2 or RoseTTAFold.
 > 
-> - Jumper, J., Evans, R., Pritzel, A. *et al.* Highly accurate protein structure prediction with AlphaFold. *Nature* **596**, 583–589 (2021). https://doi.org/10.1038/s41586-021-03819-2.
-> - Abramson, J., Adler, J., Dunger, J. *et al.* Accurate structure prediction of biomolecular interactions with AlphaFold 3. *Nature* **630**, 493–500 (2024). https://doi.org/10.1038/s41586-024-07487-w.
+> - Jumper, J., Evans, R., Pritzel, A. *et al.* Highly accurate protein structure prediction with AlphaFold. *Nature* **596**, 583–589 (2021). https://doi.org/10.1038/s41586-021-03819-2
+> - Richard E., Michael O., *et al.* Protein complex prediction with AlphaFold-Multimer. bioRxiv 2021.10.04.463034; doi: https://doi.org/10.1101/2021.10.04.463034
+> - Mirdita, M., Schütze, K., Moriwaki, Y. _et al._ ColabFold: making protein folding accessible to all. _Nat Methods_ **19**, 679–682 (2022). https://doi.org/10.1038/s41592-022-01488-1
+> - Abramson, J., Adler, J., Dunger, J. *et al.* Accurate structure prediction of biomolecular interactions with AlphaFold 3. *Nature* **630**, 493–500 (2024). https://doi.org/10.1038/s41586-024-07487-w
 > - [The Illustrated AlphaFold](https://elanapearl.github.io/blog/2024/the-illustrated-alphafold/)
 
-### b). [ColabFold](https://github.com/sokrypton/colabfold)
+### b). [RoseTTAFold](https://github.com/RosettaCommons/RoseTTAFold) & [RoseTTAFold All-Atom](https://github.com/baker-laboratory/RoseTTAFold-All-Atom)
 
-> `ColabFold` offers accelerated prediction of protein structures and complexes by combining the fast homology search of MMseqs2 with AlphaFold2 or RoseTTAFold.
-> - Mirdita, M., Schütze, K., Moriwaki, Y. _et al._ ColabFold: making protein folding accessible to all. _Nat Methods_ **19**, 679–682 (2022). https://doi.org/10.1038/s41592-022-01488-1.
+> RoseTTAFold: Accurate prediction of protein structures and interactions using a 3-track network.
+> RoseTTAFold All-Atom
+> 
+> - Minkyung Baek et al., Accurate prediction of protein structures and interactions using a three-track neural network. Science 373, 871-876 (2021). DOI:10.1126/science.abj8754
+> - Rohith Krishna et al., Generalized biomolecular modeling and design with RoseTTAFold All-Atom. Science 384, eadl2528 (2024). DOI:10.1126/science.adl2528
 
-### c). [Boltz-2](https://github.com/jwohlwend/boltz)
+### c). [ESMFold2](https://github.com/Biohub/esm) & [ESMFold](https://github.com/facebookresearch/ESM):
+
+> - Zeming Lin et al., Evolutionary-scale prediction of atomic-level protein structure with a language model. Science 379, 1123-1130 (2023). DOI:10.1126/science.ade2574
+> - Salvatore Candido et al., Language Modeling Materializes a World Model of Protein Biology. bioRxiv 2026.06.03.729735; doi: https://doi.org/10.64898/2026.06.03.729735
+
+### d). [Boltz-2](https://github.com/jwohlwend/boltz)
 
 > `Boltz` is a family of models for biomolecular interaction prediction.
-> - Jeremy Wohlwend et al., Boltz-1 Democratizing Biomolecular Interaction Modeling. bioRxiv 2024.11.19.624167; doi: https://doi.org/10.1101/2024.11.19.624167.
-> - Saro Passaro et al., Boltz-2: Towards Accurate and Efficient Binding Affinity Prediction. bioRxiv 2025.06.14.659707; doi: https://doi.org/10.1101/2025.06.14.659707.
+> 
+> - Jeremy Wohlwend et al., Boltz-1 Democratizing Biomolecular Interaction Modeling. bioRxiv 2024.11.19.624167; doi: https://doi.org/10.1101/2024.11.19.624167
+> - Saro Passaro et al., Boltz-2: Towards Accurate and Efficient Binding Affinity Prediction. bioRxiv 2025.06.14.659707; doi: https://doi.org/10.1101/2025.06.14.659707
+> - 
 
-### Others
+### e). [Chai-1](https://github.com/chaidiscovery/chai-lab)
 
-> [RoseTTAFold](https://github.com/RosettaCommons/RoseTTAFold): Accurate prediction of protein structures and interactions using a 3-track network. 
-> - Minkyung Baek et al., Accurate prediction of protein structures and interactions using a three-track neural network. Science 373, 871-876 (2021). DOI:10.1126/science.abj8754.
-> [RoseTTAFold All-Atom](https://github.com/baker-laboratory/RoseTTAFold-All-Atom)
-> - Rohith Krishna et al., Generalized biomolecular modeling and design with RoseTTAFold All-Atom. Science 384, eadl2528 (2024). DOI:10.1126/science.adl2528.
-> [ESMFold2](https://github.com/Biohub/esm) & [ESMFold](https://github.com/facebookresearch/ESM):
-> - Zeming Lin et al., Evolutionary-scale prediction of atomic-level protein structure with a language model. Science 379, 1123-1130 (2023). DOI:10.1126/science.ade2574.
-> - Salvatore Candido et al., Language Modeling Materializes a World Model of Protein Biology. bioRxiv 2026.06.03.729735; doi: https://doi.org/10.64898/2026.06.03.729735.
-> [ProstT5](https://github.com/mheinzinger/ProstT5):
-> - A. Elnaggar et al., ProtTrans: Toward Understanding the Language of Life Through Self-Supervised Learning. in IEEE Transactions on Pattern Analysis and Machine Intelligence, vol. 44, no. 10, pp. 7112-7127, 1 Oct. 2022, doi: 10.1109/TPAMI.2021.3095381.
-> etc.
+> Chai-1 is a multi-modal foundation model for molecular structure prediction that performs at the state-of-the-art across a variety of benchmarks. Chai-1 enables unified prediction of proteins, small molecules, DNA, RNA, glycosylations, and more.
+> 
+> - Chai Discovery team, Jacques B., *et al.* Chai-1: Decoding the molecular interactions of life. bioRxiv 2024.10.10.615955; doi: https://doi.org/10.1101/2024.10.10.615955
+
+### f). [Protenix](https://github.com/bytedance/Protenix)
+
+> Protenix is built for high-accuracy structure prediction.
+> 
+> - ByteDance AML AI4Science Team, *et al.* Protenix - Advancing Structure Prediction Through a Comprehensive AlphaFold3 Reproduction. bioRxiv 2025.01.08.631967; doi: https://doi.org/10.1101/2025.01.08.631967
+
+### Other
+
+> 1. [ProstT5](https://github.com/mheinzinger/ProstT5):
+> - A. Elnaggar et al., ProtTrans: Toward Understanding the Language of Life Through Self-Supervised Learning. in IEEE Transactions on Pattern Analysis and Machine Intelligence, vol. 44, no. 10, pp. 7112-7127, 1 Oct. 2022, doi: 10.1109/TPAMI.2021.3095381
 
 ## 2.2 Homology Modeling
 
@@ -119,10 +137,10 @@ python ./utils/export_results.py
 
 > Use diffusion models such as RFdiffusion to "hallucinate" new structures by denoising random atomic configurations until a viable structure emerges.
 
-### a). [RFdiffusion](https://github.com/RosettaCommons/RFdiffusion)
+### a). RFdiffusion
 
-> `RFdiffusion` is a generative model for protein structure design based on denoising diffusion probabilistic models.
-> - Watson, J.L., Juergens, D., Bennett, N.R. *et al.* De novo design of protein structure and function with RFdiffusion. *Nature* **620**, 1089–1100 (2023). https://doi.org/10.1038/s41586-023-06415-8.
+> [RFdiffusion](https://github.com/RosettaCommons/RFdiffusion) (RoseTTAFold Diffusion) is an open-source method for structure generation, with or without conditional information (a motif, target, etc.). It is a generative model for protein structure design based on denoising diffusion probabilistic models.
+> - Watson, J.L., Juergens, D., Bennett, N.R. et al. De novo design of protein structure and function with RFdiffusion. Nature 620, 1089–1100 (2023). https://doi.org/10.1038/s41586-023-06415-8
 
 <figure style="text-align: center; margin: 2rem 0;">
     <img 
@@ -147,17 +165,23 @@ python ./scripts/run_inference.py \
 # Motif scaffolding
 python ./scripts/run_inference.py \
 	'contigmap.contigs=[5-15/A10-25/30-40/0 B1-100]' \
-	inference.input_pdb={input.file.pdb} \
+	inference.input_pdb={input.motif.pdb} \
 	inference.output_prefix={output.prefix} \
-	inference.num_designs=10
+	inference.num_designs=100 \
+	denoiser.noise_scale_ca=1 \
+    denoiser.noise_scale_frame=1
 
 # Partial diffusion
 
-# Binder diffusion
-python ./scripts/run_inference.py \
-	'contigmap.contigs=[B1-100/0 100-100]' \
-	inference.output_prefix={output.prefix} \
-	inference.num_designs=10
+# Binder Design
+python scripts/run_inference.py \
+    'contigmap.contigs=[A1-150/0 75-85]' \
+    'ppi.hotspot_res=[A30,A33,A45]' \
+    inference.input_pdb={input.motif.pdb} \
+    inference.output_prefix={output.prefix} \
+    inference.num_designs=100 \
+    denoiser.noise_scale_ca=1 \
+    denoiser.noise_scale_frame=1
 ```
 
 ```shell
@@ -237,6 +261,8 @@ python extract_best_sequence.py --input_fasta={input.fa} --output_fasta={output.
 ```
 
 ## 3.3 Structure Validation
+
+> 
 
 ## 3.4 Experimental Validation
 

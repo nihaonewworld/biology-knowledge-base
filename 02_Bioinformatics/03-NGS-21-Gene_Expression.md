@@ -7,11 +7,11 @@ Modified: 2023-07-01
 Tags:
   - RNA-seq
 ---
-# Introduction
+# 1. Introduction
 
-**Transcriptomics** is the study of the complete set of RNA transcripts produced by a cell or tissue under specific conditions, including mRNA, lncRNA, and miRNA. Its main goal is to understand how gene expression is regulated across different times, tissues, or physiological states, thereby revealing gene functions and biological processes. Depending on the research focus, transcriptomics can include **total RNA-seq, mRNA-seq, small RNA-seq, and single-cell RNA-seq (scRNA-seq)**. Common techniques include the **microarray** and **high throughput RNA sequencing (RNA-seq)**. Among these, RNA-seq has become the dominant approach due to its high sensitivity, wide dynamic range, and ability to detect novel transcripts and alternative splicing events.
+> **Transcriptomics** is the study of the complete set of RNA transcripts produced by a cell or tissue under specific conditions, including mRNA, lncRNA, and miRNA. Its main goal is to understand how gene expression is regulated across different times, tissues, or physiological states, thereby revealing gene functions and biological processes. Depending on the research focus, transcriptomics can include **total RNA-seq, mRNA-seq, small RNA-seq, and single-cell RNA-seq (scRNA-seq)**. Common techniques include the **microarray** and **high throughput RNA sequencing (RNA-seq)**. Among these, RNA-seq has become the dominant approach due to its high sensitivity, wide dynamic range, and ability to detect novel transcripts and alternative splicing events.
 
-## RNA Type
+## 1.1 RNA Type
 
 |   Type   |             Name              |             Function             | Mass (%)  | Size (nt) |
 | :------: | :---------------------------: | :------------------------------: | :-------: | :-------: |
@@ -29,10 +29,16 @@ Tags:
 | circRNA  |         Circular RNA          |  Regulation of gene expression   |   < 0.1   | 100-2000  |
 |   eRNA   |         Enhancer RNA          |        Enhancer activity         |   < 0.1   |  50-2000  |
 |   tRFs   |    tRNA-derived fragments     |            Regulation            |   < 0.1   |     -     |
+## 1.2 Cell Surface RNA
 
-## Experimental Design
+> Cell surface RNA refers to RNA molecules displayed on the extracellular face of the plasma membrane, with glycoRNAs being a prominent class. These small non-coding RNAs are covalently modified with glycans, including sialylated and fucosylated forms.
+> - RNA types: Predominantly small noncoding RNAs—such as Y RNAs, small nuclear RNAs (snRNAs), transfer RNAs (tRNAs), small nucleolar RNAs (snoRNAs), microRNAs, and ribosomal/mitochondrial RNA fragments.
+> - Glycan modifications: Frequently carry N-linked and O-linked glycans (often enriched in sialic acid and fucose), linked through modified bases such as 3-(3-amino-3-carboxypropyl)uridine ($\text{acp}^3\text{U}$).
+> - Surface clustering: Assemble with csRBPs and heparan sulfate chains into nanoscale surface complexes (csRNPs) that are less sensitive to RNase digestion than naked RNA.
 
-### Sample
+# 2. Experimental Design
+
+## Sample
 
 > 1. Biological replicates
 > 	- All experiments should be conducted with at least two biological replicates.
@@ -40,7 +46,7 @@ Tags:
 > 	- At the gene level, quantification must yield a Spearman’s rank correlation coefficient exceeding 0.9 for isogenic replicates and 0.8 for anisogenic replicates.
 > 2. Technical Replicates: Not very meaningful
 
-### RNA Extraction
+## RNA Extraction
 
 > 1. RNA input amounts
 > 	- Common: 10 ng to 1 µg

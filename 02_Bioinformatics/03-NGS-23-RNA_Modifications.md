@@ -87,6 +87,12 @@ Tags:
 > 	1. NONO (p54nrb): Maintaining RNA modification
 > 	1. ENDOV (hEndoV): Promotes the degradation of Inosine-containing transcripts
 
+## 1.4 RNA Glycosylation
+
+> 
+
+
+
 # 2. Experimental Design
 
 ## 2.1 Library Strategy

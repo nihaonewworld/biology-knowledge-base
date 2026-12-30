@@ -1,0 +1,31 @@
+# Align cleaned reads to the reference genome.
+# Used by ngs_21_rnaseq_pe.
+rule star_align:
+    input:
+        fq1 = READS_R1,
+        fq2 = READS_R2
+    output:
+        os.path.join(OUTPUT_DIR, "03_align", "{sample}.Aligned.out.bam")
+    params:
+        index = (os.path.join(GENOME, "index/star_ercc_index") 
+            if config.get("ercc", False) 
+            else os.path.join(GENOME, "index/star_index")),
+        prefix = os.path.join(OUTPUT_DIR, "03_align", "{sample}."),
+        align_params = config.get("align_params") or '',
+        tag = ("--outSAMstrandField intronMotif" if DENOVO_TOOL else []),
+        tmp_dir = os.path.expanduser("~/tmp/STAR_{sample}")
+    log:
+        os.path.join(OUTPUT_DIR, "logs", "star.{sample}.log")
+    benchmark:
+        os.path.join(OUTPUT_DIR, "benchmark", "star.{sample}.txt")
+    priority: 100
+    threads: 8
+    conda: config["conda_env"]
+    shell:
+        """
+        STAR --runThreadN {threads} --genomeDir {params.index} \
+            --readFilesIn {input.fq1} {input.fq2} {params.align_params} \
+            --outSAMattributes All --outSAMtype BAM Unsorted {params.tag} \
+            --readFilesCommand zcat --outTmpDir {params.tmp_dir} \
+            --outFileNamePrefix {params.prefix} &> {log}
+        """

@@ -561,7 +561,7 @@ cat {input.validated.bed} | \
 
 ```shell
 # Script
-~/Workflow/script/get_high_confidence_consensus_peaks.sh \
+~/biology-knowledge-base/05_Pipelines/scripts/legacy_reproducible_peaks/get_high_confidence_consensus_peaks.sh \
 	-g {input.chrom.sizes} -b {input.blacklist.bed} \
 	-o {output.prefix} {input.narrowPeak}
 ```
